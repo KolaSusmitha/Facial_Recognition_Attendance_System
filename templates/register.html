@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card">
+    <h2>Register Student</h2>
+    <form method="post" enctype="multipart/form-data">
+        <div class="grid">
+            <div>
+                <label>Roll Number</label>
+                <input type="text" name="roll_no" required>
+            </div>
+            <div>
+                <label>Name</label>
+                <input type="text" name="name" required>
+            </div>
+            <div>
+                <label>Face Image (clear, front-facing)</label>
+                <input type="file" name="image" accept="image/*" required>
+            </div>
+        </div>
+        <div style="margin-top:16px;">
+            <button class="btn btn-primary" type="submit">Save</button>
+            <a class="btn" href="{{ url_for('dashboard') }}">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

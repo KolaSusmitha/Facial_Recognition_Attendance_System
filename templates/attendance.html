@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card">
+    <h2>Take Attendance</h2>
+    <form method="post" action="{{ url_for('attendance') }}">
+        <div class="grid">
+            <div>
+                <label>Roll Number</label>
+                <input type="text" name="roll_no" placeholder="Enter roll number" required>
+            </div>
+            <div>
+                <label>Name (optional, for verification)</label>
+                <input type="text" name="name" placeholder="Enter name">
+            </div>
+        </div>
+        <div style="margin-top:16px;">
+            <button class="btn btn-primary" type="submit">Open Webcam & Verify</button>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <h3>Students</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Roll No</th>
+                <th>Name</th>
+                <th>Image</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in students %}
+            <tr>
+                <td>{{ s.sno }}</td>
+                <td>{{ s.roll_no }}</td>
+                <td>{{ s.name }}</td>
+                <td>
+                    {% if 'static/' in s.image %}
+                        <img src="{{ '/' + s.image }}" alt="img" style="height:48px;border-radius:8px;">
+                    {% else %}
+                        <img src="{{ url_for('static', filename=s.image) }}" alt="img" style="height:48px;border-radius:8px;">
+                    {% endif %}
+                </td>
+                <td>
+                    <a class="btn btn-primary" href="{{ url_for('mark_for_student', roll_no=s.roll_no) }}">Mark Attendance</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

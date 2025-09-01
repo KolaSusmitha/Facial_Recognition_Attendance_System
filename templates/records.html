@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card">
+    <h2>Attendance Records</h2>
+
+    {% if grouped_records %}
+        {% for date in sorted_dates %}
+            <h3 style="margin-top:24px; {% if date == today %}color:#10b981;{% endif %}">
+                Date: {{ date }} {% if date == today %}(Today){% endif %}
+            </h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>Roll No</th>
+                        <th>Name</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in grouped_records[date] %}
+                        <tr>
+                            <td>{{ r.id }}</td>
+                            <td>{{ r.roll_no }}</td>
+                            <td>{{ r.name }}</td>
+                            <td>{{ r.time }}</td>
+                            <td>
+                                {% if r.status == 'present' %}
+                                    <span class="status present">Present</span>
+                                {% else %}
+                                    <span class="status not_marked">Absent</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endfor %}
+    {% else %}
+        <p>No attendance records found.</p>
+    {% endif %}
+</div>
+{% endblock %}
